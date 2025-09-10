@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Thamizh Company</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background: url('https://images.pexels.com/photos/443383/pexels-photo-443383.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            color: white;
+        }
+
+        /* Dark overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 12, 26, 0.9);
+            z-index: 1;
+        }
+
+        /* Form container above overlay */
+        .form-container {
+            position: relative;
+            z-index: 2;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 20px 30px;
+            background-color: rgba(18, 20, 41, 0.85);
+            border-radius: 10px;
+            box-shadow: 0 0 10px #64ffdaaa;
+        }
+
+        h1 {
+            font-size: 40px; /* Increased font size */
+            margin-bottom: 5px;
+            color: #64ffda;
+        }
+        .sub-title {
+            background-color: #00695c;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        label {
+            margin-top: 15px;
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            background-color: #1c1f3a;
+            color: white;
+        }
+        textarea {
+            resize: vertical;
+        }
+        input[type=submit] {
+            background-color: #64ffda;
+            color: #0a0c1a;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        input[type=submit]:hover {
+            background-color: #4dd0c0;
+        }
+
+        /* Success message style */
+        .success-message {
+            color: #64ffda;
+            font-size: 24px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="form-container">
+        <h1>Thamizh Company</h1>
+        <p class="sub-title">Welcome to our company application website </p>
+
+        <h2>Application Form</h2>
+        <form id="applicationForm" action="/submit_application" method="post">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="first_name" placeholder="Your First Name" required>
+
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="last_name" placeholder="Your Last Name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Your Address" rows="3" required></textarea>
+
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" placeholder="Your State" required>
+
+            <label for="district">District</label>
+            <input type="text" id="district" name="district" placeholder="Your District" required>
+
+            <label for="degree">Degree</label>
+            <input type="text" id="degree" name="degree" placeholder="Your Degree" required>
+
+            <label for="job">Which job are you applying for?</label>
+            <select id="job" name="job" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="manager">Manager</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="labour">Labour</option>
+            </select>
+
+            <label for="college">Studied College Name</label>
+            <input type="text" id="college" name="college" placeholder="College Name" required>
+
+            <label for="reference">Reference Name</label>
+            <input type="text" id="reference" name="reference" placeholder="Reference Person's Name" required>
+
+            <label for="about">About Yourself</label>
+            <textarea id="about" name="about" rows="4" placeholder="Write something about yourself" required></textarea>
+
+            <input type="submit" value="Submit Application">
+        </form>
+    </div>
+
+    <script>
+    document.getElementById('applicationForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent actual form submission
+
+        // Hide the form
+        this.style.display = 'none';
+
+        // Create success message element
+        var successMessage = document.createElement('p');
+        successMessage.classList.add('success-message');
+        successMessage.textContent = 'Application successful';
+
+        // Show the message in the form container
+        document.querySelector('.form-container').appendChild(successMessage);
+    });
+    </script>
+</body>
+</html>
